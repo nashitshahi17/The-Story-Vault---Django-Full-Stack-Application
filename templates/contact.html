@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | The Story Vault</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #111827, #1f2933);
+        }
+
+        /* ===== PAGE WRAPPER ===== */
+        .page-content {
+            padding: 70px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ===== CONTACT CARD ===== */
+        .contact-container {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 15px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .contact-info {
+            background: #1f2933;
+            color: #f9fafb;
+            padding: 40px;
+            width: 40%;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .contact-info .info div {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .contact-form {
+            padding: 40px;
+            width: 60%;
+        }
+
+        .contact-form h2 {
+            margin-bottom: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .contact-form textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .contact-form button {
+            background: #fbbf24;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #f59e0b;
+        }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup {
+            background: #111827;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .popup i {
+            font-size: 40px;
+            color: #22c55e;
+            margin-bottom: 10px;
+        }
+
+        .popup h3 {
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+
+        .popup p {
+            color: #d1d5db;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .popup button {
+            background: #fbbf24;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width:768px) {
+            .contact-container {
+                flex-direction: column;
+            }
+            .contact-info,
+            .contact-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'nav.html' %}
+
+{% if messages %}
+<div class="popup-overlay">
+    <div class="popup">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Success</h3>
+        <p>
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+{% endif %}
+
+<div class="page-content">
+    <div class="contact-container">
+
+        <!-- LEFT -->
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>
+                Have a question or feedback?  
+                We’d love to hear from you.
+            </p>
+
+            <div class="info">
+                <div><i class="fa-solid fa-location-dot"></i> India</div>
+                <div><i class="fa-solid fa-envelope"></i> support@example.com</div>
+                <div><i class="fa-solid fa-phone"></i> +91 98765 43210</div>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <form method="post">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="text" name="subject" placeholder="Subject">
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% include 'footer.html' %}
+<script>
+function closePopup() {
+    document.querySelector('.popup-overlay').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
+    

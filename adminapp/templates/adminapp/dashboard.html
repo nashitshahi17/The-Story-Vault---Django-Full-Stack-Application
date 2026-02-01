@@ -1,0 +1,54 @@
+{% extends 'adminapp/nav.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:#fff;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.card p {
+    font-size:26px;
+    font-weight:bold;
+    color:#111827;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Total Sales</h3>
+        <p>₹0</p>
+    </div>
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>0</p>
+    </div>
+    <div class="card">
+        <h3>Total Books</h3>
+        <p>0</p>
+    </div>
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p>0</p>
+    </div>
+</div>
+{% endblock %}

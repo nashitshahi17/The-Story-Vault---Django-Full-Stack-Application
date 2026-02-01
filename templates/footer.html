@@ -1,0 +1,42 @@
+{% load static %}
+<footer style="background: #111827; color: #e5e7eb; padding: 50px 20px; margin-top: 80px;">
+    <div style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px;">
+
+        <!-- About -->
+        <div style="flex:1; min-width:250px;">
+            <h3 style="color:#fbbf24; margin-bottom:15px;">The Story Vault</h3>
+            <p style="color:#9ca3af; line-height:1.6;">
+                Discover books that inspire, educate, and entertain. Your one-stop shop for all your reading adventures.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div style="flex:1; min-width:200px;">
+            <h4 style="color:#fbbf24; margin-bottom:15px;">Quick Links</h4>
+            <ul style="list-style:none; padding:0;">
+                <li><a href="{% url 'home' %}" style="color:#e5e7eb; text-decoration:none;">Home</a></li>
+                <li><a href="{% url 'aboutus' %}" style="color:#e5e7eb; text-decoration:none;">About Us</a></li>
+                <li><a href="{% url 'contact' %}" style="color:#e5e7eb; text-decoration:none;">Contact</a></li>
+                <li><a href="{% url 'view_cart' %}" style="color:#e5e7eb; text-decoration:none;">Cart</a></li>
+            </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div style="flex:1; min-width:200px;">
+            <h4 style="color:#fbbf24; margin-bottom:15px;">Follow Us</h4>
+            <div style="display:flex; gap:15px; font-size:20px;">
+                <a href="#" style="color:#e5e7eb;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color:#e5e7eb;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color:#e5e7eb;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color:#e5e7eb;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <hr style="border-color:#374151; margin:30px 0;">
+
+    <div style="text-align:center; font-size:14px; color:#9ca3af;">
+        &copy; {{ now|date:"Y" }} The Story Vault. All Rights Reserved.
+    </div>
+</footer>

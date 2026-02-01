@@ -1,0 +1,191 @@
+{% extends 'adminapp/nav.html' %}
+
+{% block title %}Messages | Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .table-container {
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 15px;
+        vertical-align: top;
+    }
+
+    th {
+        background: #111827;
+        color: #fbbf24;
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background: #f9fafb;
+    }
+
+    tr:hover {
+        background: #f3f4f6;
+    }
+
+    td {
+        color: #374151;
+    }
+
+    .message-text {
+        max-width: 380px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .actions a {
+        color: #374151;
+        font-size: 16px;
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    .actions a:hover {
+        color: #f59e0b;
+    }
+
+    .actions a.delete:hover {
+        color: #dc2626;
+    }
+
+    /* MODAL */
+    #deleteModal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    .modal-box {
+        background: #ffffff;
+        width: 420px;
+        margin: 15% auto;
+        padding: 25px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+        margin-bottom: 10px;
+        color: #111827;
+    }
+
+    .modal-box p {
+        color: #6b7280;
+    }
+
+    .modal-actions {
+        margin-top: 20px;
+    }
+
+    .modal-actions button {
+        background: #e5e7eb;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    .modal-actions a {
+        background: #dc2626;
+        color: #ffffff;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .modal-actions a:hover {
+        background: #b91c1c;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Messages</h1>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ msg.name }}</td>
+                <td>{{ msg.email }}</td>
+                <td class="message-text">{{ msg.message }}</td>
+                <td>{{ msg.created_at|date:"d M Y, H:i" }}</td>
+                <td class="actions">
+                    <a href="javascript:void(0)"
+                       class="delete"
+                       onclick="confirmDelete({{ msg.id }})"
+                       title="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center;padding:25px;">
+                    No messages found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- DELETE MODAL -->
+<div id="deleteModal">
+    <div class="modal-box">
+        <h3>Delete Message?</h3>
+        <p>This action cannot be undone.</p>
+
+        <div class="modal-actions">
+            <button onclick="closeModal()">Cancel</button>
+            <a id="deleteConfirmBtn">Delete</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(id) {
+    document.getElementById('deleteModal').style.display = 'block';
+    document.getElementById('deleteConfirmBtn').href =
+        `/adminapp/messages/delete/${id}/`;
+}
+
+function closeModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | The Story Vault</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #111827, #1f2933);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-container {
+  background: #111827;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: #fbbf24;
+  margin-bottom: 10px;
+}
+
+.auth-container p {
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  color: #e5e7eb;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2933;
+  color: #fff;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #fbbf24;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #fbbf24;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #f59e0b;
+}
+
+.extra {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.extra a {
+  color: #fbbf24;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<div class="auth-container">
+  <h2><i class="fa-solid fa-book-open"></i> The Story Vault</h2>
+  <p>Login to your account</p>
+
+  <form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+
+    <button class="btn">Login</button>
+  </form>
+
+  <div class="extra">
+    Don’t have an account?
+    <a href="{% url 'register' %}">Register</a>
+  </div>
+</div>
+
+</body>
+</html>

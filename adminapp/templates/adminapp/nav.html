@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin | The Story Vault{% endblock %}</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            display: flex;
+            height: 100vh;
+            background: #f4f4f5;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #111827, #1f2933);
+            color: #e5e7eb;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            color: #fbbf24;
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1f2933;
+            color: #fbbf24;
+        }
+
+        /* ADMIN PROFILE */
+        .admin-profile {
+            margin-top: auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: #1f2933;
+            color: #e5e7eb;
+        }
+
+        .admin-info:hover {
+            background: #374151;
+        }
+
+        .admin-info span {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            bottom: 55px;
+            left: 0;
+            width: 100%;
+            background: #111827;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: #e5e7eb;
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <h2><i class="fa-solid fa-book-open"></i> The Story Vault</h2>
+
+    <a href="{% url 'admin_dashboard' %}">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+
+    <a href="{% url 'admin_books' %}">
+        <i class="fa-solid fa-box"></i> Books
+    </a>
+
+    <a href="{% url 'admin_customers' %}">
+        <i class="fa-solid fa-users"></i> Customers
+    </a>
+
+    <a href="{% url 'admin_orders' %}">
+        <i class="fa-solid fa-bag-shopping"></i> Orders
+    </a>
+
+    <a href="{% url 'admin_messages' %}">
+        <i class="fa-solid fa-envelope"></i> Messages
+    </a>
+
+    <!-- ADMIN DROPDOWN -->
+    <div class="admin-profile" onclick="toggleDropdown(event)">
+        <div class="admin-info">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>{{ request.session.user_name }}</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="dropdown-menu" id="adminDropdown">
+            <a href="{% url 'admin_logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+</aside>
+
+<!-- PAGE CONTENT -->
+<main class="main">
+    {% block content %}{% endblock %}
+</main>
+
+<script>
+function toggleDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('adminDropdown');
+    dropdown.style.display =
+        dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+document.addEventListener('click', function () {
+    const dropdown = document.getElementById('adminDropdown');
+    if (dropdown) dropdown.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

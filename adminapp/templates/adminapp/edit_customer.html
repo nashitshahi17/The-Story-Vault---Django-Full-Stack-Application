@@ -1,0 +1,24 @@
+{% extends 'adminapp/nav.html' %}
+
+{% block title %}Edit Customer{% endblock %}
+
+{% block content %}
+<h1>Edit Customer</h1>
+
+<form method="post" style="max-width:500px;background:#fff;padding:30px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,0.12);">
+    {% csrf_token %}
+
+    <label>Name</label>
+    <input type="text" name="name" value="{{ customer.name }}" required
+           style="width:100%;padding:10px;margin:10px 0;">
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ customer.email }}" required
+           style="width:100%;padding:10px;margin:10px 0;">
+
+    <button type="submit"
+            style="background:#111827;color:#fbbf24;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;">
+        Update Customer
+    </button>
+</form>
+{% endblock %}

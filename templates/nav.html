@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story Vault</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #111827, #1f2933);
+            color: #e5e7eb;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 30px;
+            background: linear-gradient(135deg, #111827, #1f2933);
+            color: #fff;
+            position: relative;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 24px;
+            font-weight: medium;
+            color: #fbbf24;
+            text-decoration: none;
+        }
+
+        /* LINKS */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fbbf24;
+        }
+
+        /* DROPDOWN */
+        .dropdown-menu {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: #111827;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 160px;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .dropdown-menu a {
+            padding: 12px 16px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #1f2933;
+        }
+
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* CART BADGE */
+        .cart {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -7px;
+            right: -17px;
+            background: #fbbf24;
+            color: #111827;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #f9fafb;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #111827;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 20px 0;
+                display: none;
+                animation: slideDown 0.4s ease;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <i class="fa-solid fa-book-open"></i> The Story Vault
+        </a>
+
+        <i class="fa-solid fa-bars hamburger" id="hamburger"></i>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="{% url 'aboutus' %}"><i class="fa-solid fa-circle-info"></i> About</a></li>
+            <li><a href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+
+            <!-- Cart -->
+            <li class="cart">
+                <a href="{% url 'view_cart' %}"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+                <span class="cart-badge" id="cartBadge">
+                    {% if cart %}
+                        {{ cart.total_items }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </span>
+            </li>
+
+            <!-- Account Dropdown -->
+            <li class="dropdown" id="accountDropdown">
+                <a href="#">
+                    <i class="fa-solid fa-user"></i>
+                    {% if user_name %}
+                        {{ user_name }}
+                    {% else %}
+                        Account
+                    {% endif %}
+                    <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i>
+                </a>
+
+                <div class="dropdown-menu">
+                    {% if user_name %}
+                        {% if user_role == 'admin' %}
+                        <a href="{% url 'admin_dashboard' %}">
+                            <i class="fa-solid fa-chart-line"></i> Dashboard
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'logout' %}">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                        <a href="{% url 'register' %}">
+                            <i class="fa-solid fa-user-plus"></i> Register
+                        </a>
+                    {% endif %}
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <script>
+        // HAMBURGER TOGGLE
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("navLinks");
+
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        // DROPDOWN TOGGLE
+        const dropdown = document.getElementById("accountDropdown");
+        dropdown.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("active");
+        });
+
+        document.addEventListener("click", () => {
+            dropdown.classList.remove("active");
+        });
+    </script>
+
+</body>
+
+</html>

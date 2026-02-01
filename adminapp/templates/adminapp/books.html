@@ -1,0 +1,58 @@
+{% extends 'adminapp/nav.html' %}
+
+{% block title %}Manage Books{% endblock %}
+
+{% block extra_css %}
+<style>
+table {
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding:14px 16px;
+    text-align:left;
+}
+
+th {
+    background:#111827;
+    color:#fbbf24;
+}
+
+tr:nth-child(even) {
+    background:#f9fafb;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Books</h1>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>₹{{ book.price }}</td>
+        <td>{{ book.stock }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" style="text-align:center;">No books found</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

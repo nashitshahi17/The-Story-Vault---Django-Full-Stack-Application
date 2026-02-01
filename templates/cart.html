@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - The Story Vault</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #111827, #1f2933);
+            color: #e5e7eb;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 30px;
+            background: linear-gradient(135deg, #111827, #1f2933);
+            color: #fff;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: medium;
+            color: #fbbf24;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fbbf24;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: #111827;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 160px;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .dropdown-menu a {
+            padding: 12px 16px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #1f2933;
+        }
+
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #fbbf24;
+            color: #111827;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* ---------- CART ---------- */
+        .section {
+            padding: 80px 20px 50px 20px; /* reduce bottom padding to avoid extra space before footer */
+            max-width: 1200px;
+            margin: auto;
+            min-height: calc(100vh - 150px); /* ensures footer stays at bottom if cart is empty */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: #fbbf24;
+            font-size: 36px;
+        }
+
+        .cart-container {
+            overflow-x: auto;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e5e7eb;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #374151;
+            text-align: center;
+        }
+
+        .cart-table th {
+            background: #1f2933;
+            color: #fbbf24;
+        }
+
+        .cart-table tr:hover {
+            background: #111827;
+        }
+
+        .cart-total td {
+            font-weight: bold;
+            color: #fbbf24;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .checkout-btn a {
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #fbbf24;
+            color: #111827;
+        }
+
+        .checkout-btn a:hover {
+            background: #f59e0b;
+        }
+
+        .empty-cart {
+            text-align: center;
+            margin-top: 50px;
+            color: #e5e7eb;
+        }
+
+        .empty-cart h3 {
+            margin: 20px 0 10px;
+            font-size: 28px;
+        }
+
+        .empty-cart p {
+            color: #9ca3af;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .empty-cart .btn-primary {
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #fbbf24;
+            color: #111827;
+        }
+
+        .empty-cart .btn-primary:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    {% include 'nav.html' %}
+
+    <!-- CART SECTION -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Your Cart</h2>
+        </div>
+
+        {% if cart.items.count %}
+        <div class="cart-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart.items.all %}
+                    <tr>
+                        <td>{{ item.book.title }}</td>
+                        <td>₹{{ item.book.price|floatformat:2 }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.subtotal|floatformat:2 }}</td>
+                        <td>
+                            <a href="{% url 'remove_from_cart' item.id %}" class="btn-secondary">Remove</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="cart-total">
+                        <td colspan="3" style="text-align:right;">Total:</td>
+                        <td>₹{{ cart.total_price|floatformat:2 }}</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="checkout-btn">
+                <a href="{% url 'checkout' %}">Proceed to Checkout</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <i class="fa-solid fa-cart-shopping" style="font-size:60px; color:#fbbf24;"></i>
+            <h3>Your cart is empty 😔</h3>
+            <p>Browse our books and add some items to your cart!</p>
+            <a href="{% url 'home' %}" class="btn-primary">Go to Home</a>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
+
+    <script>
+        /* DROPDOWN TOGGLE */
+        const dropdown = document.getElementById("accountDropdown");
+        dropdown.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("active");
+        });
+        document.addEventListener("click", () => {
+            dropdown.classList.remove("active");
+        });
+    </script>
+</body>
+
+</html>
