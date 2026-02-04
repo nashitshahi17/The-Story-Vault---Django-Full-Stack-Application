@@ -1,7 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,7 +90,8 @@
             color: #9ca3af;
             font-size: 15px;
         }
-        .section a{
+
+        .section a {
             display: inline-block;
             margin: 10px;
             padding: 14px 15px;
@@ -198,6 +198,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            text-decoration: none;
             z-index: 9999;
         }
 
@@ -216,6 +217,21 @@
             color: #22c55e;
             margin-bottom: 15px;
         }
+        .popup a.btn-primary {
+    background: #fbbf24;
+    color: #111827;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.popup a.btn-primary:hover {
+    background: #f59e0b;
+}
     </style>
 </head>
 
@@ -223,6 +239,20 @@
 
     {% include 'nav.html' %}
 
+    <!-- ADD TO CART POPUP -->
+    {% for message in messages %}
+    {% if 'added' in message.tags %}
+    <div id="popup-overlay">
+        <div class="popup">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>{{ message }}</p>
+            <a href="{% url 'checkout_details' %}" class="btn-primary">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <!-- LOGIN/LOGOUT POPUP -->
     {% if messages %}
         {% for message in messages %}
             {% if forloop.first %}
@@ -240,38 +270,41 @@
 
     <!-- HERO -->
     <section class="hero">
-    <h1>Welcome to The Story Vault</h1>
-    <p>Discover books that inspire, educate, and entertain.</p>
+        <h1>Welcome to The Story Vault</h1>
+        <p>Discover books that inspire, educate, and entertain.</p>
 
-    <div class="buttons">
-        <a href="{% url 'register' %}" class="btn-primary">Get Started</a>
-        <a href="{% url 'aboutus' %}" class="btn-secondary">Learn More</a>
-    </div>
-</section>
-
-    <!-- FEATURED BOOKS -->
-    <section class="section">
-    <div class="section-title">
-        <h2>Featured Books</h2>
-        <p>Handpicked reads just for you</p>
-    </div>
-
-    <div class="books">
-        {% for book in books %}
-        <div class="book-card">
-            <img src="{% static 'images/'|add:book.title|add:'.jpg' %}" alt="{{ book.title }}">
-            <h3>{{ book.title }}</h3>
-            <p>{{ book.category }}</p>
-            <span>₹{{ book.price }}</span>
-            <div style="margin-top:10px;">
-                <a href="{% url 'add_to_cart' book.id %}" class="btn-secondary">Add to Cart</a>
-                <a href="{% url 'checkout' %}" class="btn-primary">Buy Now</a>
-            </div>
+        <div class="buttons">
+            <a href="{% url 'register' %}" class="btn-primary">Get Started</a>
+            <a href="{% url 'aboutus' %}" class="btn-secondary">Learn More</a>
         </div>
-        {% endfor %}
-    </div>
-</section>
-{% include 'footer.html' %}
+    </section>
+
+    <!-- BOOKS -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Featured Books</h2>
+            <p>Handpicked reads just for you</p>
+        </div>
+
+        <div class="books">
+            {% for book in books %}
+            <div class="book-card">
+                <img src="{% static 'images/'|add:book.title|add:'.jpg' %}" alt="{{ book.title }}">
+                <h3>{{ book.title }}</h3>
+                <p>{{ book.category }}</p>
+                <span>₹{{ book.price }}</span>
+
+                <div style="margin-top:10px;">
+                    <a href="{% url 'add_to_cart' book.id %}" class="btn-secondary">Add to Cart</a>
+                    <a href="{% url 'checkout_details' %}" class="btn-primary">Buy Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+
     <script>
         setTimeout(() => {
             const popup = document.getElementById('popup-overlay');
